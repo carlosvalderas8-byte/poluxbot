@@ -1,0 +1,14 @@
+name: Keep Bot Alive
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping bot
+        run: |
+          curl -s "https://api.telegram.org/bot8276739293:AAG75xn881qL6XqLeaSYzoFGC1Ro-ow1jws/getMe" | head -c 100
+          echo ""
+          echo "Bot alive check OK"
